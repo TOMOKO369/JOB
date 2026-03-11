@@ -245,7 +245,7 @@ function renderResultScreen() {
         new Chart(ctx, {
             type: 'radar',
             data: {
-                labels: ['現実的 (R)', '研究的 (I)', '芸術的 (A)', '社会的 (S)', '企業的 (E)', '慣習的 (C)'],
+                labels: ['魔法使い (R)', 'マッドサイエンティスト (I)', 'お姫様 (A)', '勇者 (S)', '嬢王様 (E)', '参謀 (C)'],
                 datasets: [{
                     label: 'スコア',
                     data: chartData,
