@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Pink Wonderland | 適職・性格診断テスト</title>
+    
+    <!-- Tailwind CC from reference -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Tailwind Custom Config tracking the reference -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f04299",
+                        "background-light": "#fef7fa",
+                        "background-dark": "#221019",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .checkerboard-bg {
+            background-image: 
+                linear-gradient(45deg, #fce7f3 25%, transparent 25%), 
+                linear-gradient(-45deg, #fce7f3 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #fce7f3 75%), 
+                linear-gradient(-45deg, transparent 75%, #fce7f3 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        }
+        .frill-border {
+            border-style: solid;
+            border-width: 4px;
+            border-image: radial-gradient(circle, #f04299 4px, transparent 5px) 10% repeat;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light font-display text-slate-900 selection:bg-primary selection:text-white">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden checkerboard-bg">
+        <!-- Header -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b-4 border-dotted border-primary/30 bg-white/80 backdrop-blur-md px-6 py-4 sticky top-0 z-50 shadow-sm">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3 text-primary cursor-pointer transition-transform hover:scale-105" onclick="resetTest()">
+                    <span class="material-symbols-outlined text-3xl md:text-4xl">flutter_dash</span>
+                    <h2 class="text-xl md:text-2xl font-black leading-tight tracking-tight italic">Alice's Job Gallery</h2>
+                </div>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <div class="flex gap-2">
+                    <button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary text-white shadow-lg hover:scale-105 transition-transform" onclick="resetTest()" title="Home">
+                        <span class="material-symbols-outlined">home</span>
+                    </button>
+                    <button class="flex items-center justify-center rounded-full h-10 w-10 bg-primary/20 text-primary border-2 border-primary/20 hover:bg-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dynamic App Area -->
+        <main id="app" class="flex-grow flex items-center justify-center p-4 md:p-8 w-full max-w-[1200px] mx-auto min-h-[70vh]">
+            <!-- Views injected via app.js -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-auto bg-primary text-white py-12 px-6">
+            <div class="max-w-[1200px] mx-auto text-center">
+                <h3 class="text-3xl font-black italic mb-4">Alice's Pink Gallery</h3>
+                <p class="text-white/90 max-w-xl mx-auto mb-6 text-lg">
+                    フリルとリボンが彩る不思議の国の物語。<br>50個の魔法の質問から、あなただけの特別な才能と未来への道を描き出します。
+                </p>
+                <div class="border-t border-white/20 pt-8 mt-8 text-sm font-medium flex justify-center items-center gap-2">
+                    © 2026 Alice's Job Gallery. Don't be late for the tea party! <span class="material-symbols-outlined text-sm">local_cafe</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
